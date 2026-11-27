@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Skill Gap Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Student Skill Gap Analyzer</h1>
+    <p>Compare your skills with a target role and find out what to improve.</p>
+  </header>
+
+  <div class="layout">
+
+    <!-- ========== Navigation ========== -->
+    <nav class="sidebar" id="nav">
+      <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+      <button class="nav-btn" data-section="profile">My Profile</button>
+      <button class="nav-btn" data-section="assessment">Self-Assessment</button>
+      <button class="nav-btn" data-section="gaps">Gap Analysis</button>
+      <button class="nav-btn" data-section="recommendations">Recommendations</button>
+      <button class="nav-btn" data-section="progress">Progress</button>
+      <button class="nav-btn" data-section="reports">Reports</button>
+      <button class="nav-btn" data-section="taxonomy">Skill Taxonomy</button>
+    </nav>
+
+    <main>
+      <div id="message" class="message hidden"></div>
+
+      <!-- ========== 1. Dashboard ========== -->
+      <section id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+        <div id="dashboardContent"></div>
+      </section>
+
+      <!-- ========== 2. My Profile ========== -->
+      <section id="profile" class="section">
+        <h2>My Profile</h2>
+
+        <div class="card">
+          <h3>Student Details</h3>
+          <form id="profileForm" class="form-grid">
+            <label>Name
+              <input type="text" id="pName" placeholder="e.g. Aman Sharma">
+            </label>
+            <label>Course / Branch
+              <input type="text" id="pCourse" placeholder="e.g. B.Tech CSE">
+            </label>
+            <label>Year
+              <select id="pYear">
+                <option value="">-- Select year --</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>5th Year</option>
+                <option>Graduate</option>
+              </select>
+            </label>
+            <div><button type="submit" class="btn primary">Save Profile</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>My Skills</h3>
+          <form id="addSkillForm" class="inline-form">
+            <select id="addSkillSelect"></select>
+            <select id="addSkillLevel">
+              <option value="0">0 - None</option>
+              <option value="1">1 - Beginner</option>
+              <option value="2">2 - Basic</option>
+              <option value="3">3 - Intermediate</option>
+              <option value="4">4 - Advanced</option>
+              <option value="5">5 - Expert</option>
+            </select>
+            <button type="submit" class="btn primary">Add / Update Skill</button>
+          </form>
+          <p class="hint">Change a level directly in the table to edit it.</p>
+          <div id="profileSkills"></div>
+        </div>
+      </section>
+
+      <!-- ========== 3. Self-Assessment ========== -->
+      <section id="assessment" class="section">
+        <h2>Self-Assessment</h2>
+        <div class="card">
+          <label class="role-label">Target Role / Goal
+            <select id="roleSelect" class="role-select"></select>
+          </label>
+          <p class="hint">Rate yourself from 0 (no knowledge) to 5 (expert) on each skill this role needs.</p>
+          <div id="assessmentForm"></div>
+          <button id="saveAssessment" class="btn primary">Save Assessment</button>
+        </div>
+      </section>
+
+      <!-- ========== 4. Gap Analysis ========== -->
+      <section id="gaps" class="section">
+        <h2>Gap Analysis</h2>
+        <div id="gapContent"></div>
+      </section>
+
+      <!-- ========== 5. Recommendations ========== -->
+      <section id="recommendations" class="section">
+        <h2>Recommendations</h2>
+        <div id="recContent"></div>
+      </section>
+
+      <!-- ========== 6. Progress ========== -->
+      <section id="progress" class="section">
+        <h2>Progress Tracking</h2>
+        <div class="card">
+          <div class="inline-form">
+            <label>Show:
+              <select id="chartSelect"></select>
+            </label>
+          </div>
+          <canvas id="chart" height="280"></canvas>
+          <p class="hint" id="chartNote"></p>
+        </div>
+        <div class="card">
+          <h3>Assessment History</h3>
+          <div id="historyTable"></div>
+          <button class="btn danger" data-action="clear-history">Clear All History</button>
+        </div>
+      </section>
+
+      <!-- ========== 7. Reports ========== -->
+      <section id="reports" class="section">
+        <h2>Report</h2>
+        <button class="btn primary no-print" id="printBtn">Print / Save as PDF</button>
+        <div id="reportContent" class="card report"></div>
+      </section>
+
+      <!-- ========== 8. Skill Taxonomy ========== -->
+      <section id="taxonomy" class="section">
+        <h2>Skill Taxonomy (Admin)</h2>
+
+        <div class="card">
+          <h3>Categories</h3>
+          <form id="addCategoryForm" class="inline-form">
+            <input type="text" id="newCategoryName" placeholder="New category name">
+            <button type="submit" class="btn primary">Add Category</button>
+          </form>
+          <div id="categoryList"></div>
+        </div>
+
+        <div class="card">
+          <h3>Skills</h3>
+          <form id="addSkillTaxForm" class="form-grid">
+            <label>Skill name
+              <input type="text" id="newSkillName" placeholder="e.g. React">
+            </label>
+            <label>Category
+              <select id="newSkillCategory"></select>
+            </label>
+            <label class="wide">Improvement tip (optional)
+              <input type="text" id="newSkillTip" placeholder="What should a student do to improve this skill?">
+            </label>
+            <div><button type="submit" class="btn primary">Add Skill</button></div>
+          </form>
+          <div id="skillList"></div>
+        </div>
+
+        <div class="card">
+          <h3>Target Roles</h3>
+          <form id="addRoleForm" class="inline-form">
+            <input type="text" id="newRoleName" placeholder="New role / goal name">
+            <button type="submit" class="btn primary">Add Role</button>
+          </form>
+          <div id="roleList"></div>
+          <div id="roleEditor"></div>
+        </div>
+
+        <div class="card">
+          <h3>Reset</h3>
+          <p class="hint">Restore the default skills and roles. This also clears your profile and history.</p>
+          <button class="btn danger" data-action="reset-defaults">Reset to Defaults</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
